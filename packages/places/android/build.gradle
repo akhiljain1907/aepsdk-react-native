@@ -42,7 +42,7 @@ repositories {
 
 dependencies {
     implementation 'com.facebook.react:react-native:+'
-    implementation platform("com.adobe.marketing.mobile:sdk-bom:3.+")
+    implementation platform("com.adobe.marketing.mobile:sdk-bom:3.20.0")
     api "com.adobe.marketing.mobile:places"
     implementation 'com.google.android.gms:play-services-location:21.2.0'
 }

@@ -24,9 +24,12 @@ apply plugin: "kotlin-android"
 
 def appProject = rootProject.allprojects.find { it.plugins.hasPlugin('com.android.application') }
 
-if (isNewArchitectureEnabled()) {
-  apply plugin: "com.facebook.react"
-}
+// NOTE: This is a legacy bridge module (ReactContextBaseJavaModule / ReactPackage) with no
+// TurboModule/Fabric specs and no `codegenConfig`. Applying the `com.facebook.react` plugin here
+// caused RN codegen to emit the default core FBReactNativeSpec (com.facebook.fbreact.specs.*)
+// into this library's artifact, duplicating classes already provided by react-android and breaking
+// R8/minified release builds ("Type ... is defined multiple times"). Like the other AEP packages,
+// this module runs under the new architecture via RN's interop layer and does not need the plugin.
 
 def getExtOrDefault(name) {
   return rootProject.ext.has(name) ? rootProject.ext.get(name) : project.properties["ReactNativeMessaging_" + name]
@@ -80,7 +83,7 @@ dependencies {
   //noinspection GradleDynamicVersion
   implementation "com.facebook.react:react-native:+"
   implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
-  implementation platform("com.adobe.marketing.mobile:sdk-bom:3.+")
+  implementation platform("com.adobe.marketing.mobile:sdk-bom:3.20.0")
   api "com.adobe.marketing.mobile:messaging"
 
 }
